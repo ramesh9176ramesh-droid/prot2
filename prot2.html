@@ -1,0 +1,764 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ramesh | Full Stack Developer</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #080b12;
+    color: #fff;
+    line-height: 1.7;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(75,145,255,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(75,145,255,.045) 1px, transparent 1px);
+    background-size: 45px 45px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+header {
+    background: rgba(12,18,30,.95);
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #24334b;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(15px);
+}
+
+header h2 {
+    color: #58a6ff;
+    letter-spacing: 3px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    color: #d5deeb;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #58a6ff;
+}
+
+section {
+    padding: 85px 10%;
+}
+
+#home {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background:
+        radial-gradient(ellipse at 85% 30%, #16345b 0%, transparent 50%),
+        radial-gradient(ellipse at 10% 90%, #102039 0%, transparent 45%);
+}
+
+.tag {
+    color: #58a6ff;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+#home h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    line-height: 1.2;
+}
+
+#home h1 span {
+    color: #58a6ff;
+}
+
+#home h2 {
+    color: #aab8cc;
+    margin: 15px 0;
+    font-weight: 400;
+}
+
+#home p {
+    max-width: 650px;
+    color: #b5c2d5;
+}
+
+.btn {
+    display: inline-block;
+    background: #2678d8;
+    color: white;
+    text-decoration: none;
+    border: 1px solid #2678d8;
+    padding: 11px 22px;
+    border-radius: 5px;
+    margin: 22px 10px 0 0;
+    cursor: pointer;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #145cae;
+    transform: translateY(-3px);
+}
+
+.outline {
+    background: transparent;
+    border: 1px solid #58a6ff;
+    color: #58a6ff;
+}
+
+section h1 {
+    color: #58a6ff;
+    margin-bottom: 25px;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.card {
+    background: linear-gradient(145deg, #121d30, #0d1422);
+    border: 1px solid #263953;
+    border-radius: 10px;
+    padding: 25px;
+    flex: 1;
+    min-width: 220px;
+    margin-top: 10px;
+    transition: .3s;
+}
+
+.card:hover {
+    border-color: #58a6ff;
+    transform: translateY(-7px);
+    box-shadow: 0 10px 35px rgba(40,120,220,.12);
+}
+
+.card h3 {
+    color: #58a6ff;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #b5c2d5;
+    margin: 5px 0;
+}
+
+.card a {
+    color: #58a6ff;
+    text-decoration: none;
+}
+
+#about > p:not(.tag) {
+    color: #b5c2d5;
+    max-width: 750px;
+}
+
+footer {
+    background: #101a2b;
+    text-align: center;
+    padding: 22px;
+    color: #aab8cc;
+    border-top: 1px solid #263953;
+}
+
+/* RESUME POPUP */
+
+.resume-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0,0,0,.96);
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.resume-modal.active {
+    display: block;
+}
+
+.resume-top {
+    max-width: 850px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0 15px;
+    gap: 10px;
+}
+
+.resume-top h3 {
+    color: #58a6ff;
+}
+
+.resume-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.resume-actions button {
+    padding: 9px 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.close-resume {
+    color: white;
+    background: #243953;
+}
+
+.print-resume {
+    color: white;
+    background: #2678d8;
+}
+
+/* RESUME DOCUMENT */
+
+.resume-content {
+    width: 100%;
+    max-width: 850px;
+    min-height: 1100px;
+    margin: 10px auto 30px;
+    padding: 50px 65px;
+    background: white;
+    color: #252525;
+    border-radius: 4px;
+    box-shadow: 0 10px 40px rgba(0,0,0,.3);
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+
+.resume-content h1 {
+    text-align: center;
+    color: #163c67;
+    font-size: 32px;
+    letter-spacing: 3px;
+    margin-bottom: 3px;
+}
+
+.resume-role {
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+    color: #315b83;
+    margin-bottom: 12px;
+}
+
+.resume-contact {
+    text-align: center;
+    font-size: 12px;
+    color: #444;
+    margin-bottom: 20px;
+}
+
+.resume-line {
+    border: 0;
+    border-top: 2px solid #315b83;
+    margin-bottom: 15px;
+}
+
+.resume-content h2 {
+    color: #163c67;
+    font-size: 15px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #9eafc0;
+    padding-bottom: 4px;
+    margin: 15px 0 7px;
+    letter-spacing: .5px;
+}
+
+.resume-content p,
+.resume-content li {
+    color: #333;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.resume-content ul {
+    padding-left: 20px;
+}
+
+.resume-content .resume-subtitle {
+    font-weight: bold;
+    color: #222;
+}
+
+.resume-content .resume-small {
+    font-size: 12px;
+}
+
+@media(max-width:700px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    section {
+        padding: 60px 7%;
+    }
+
+    #home {
+        min-height: 75vh;
+    }
+
+    .resume-modal {
+        padding: 8px;
+    }
+
+    .resume-content {
+        padding: 28px 20px;
+        min-height: auto;
+    }
+
+    .resume-content h1 {
+        font-size: 25px;
+    }
+
+    .resume-top {
+        flex-wrap: wrap;
+    }
+}
+
+/* PRINT RESUME ONLY */
+
+@media print {
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+
+    body {
+        background: white !important;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    #resumeModal,
+    #resumeModal * {
+        visibility: visible;
+    }
+
+    #resumeModal {
+        display: block !important;
+        position: absolute;
+        inset: 0;
+        padding: 0;
+        background: white;
+        overflow: visible;
+    }
+
+    .resume-top {
+        display: none !important;
+    }
+
+    .resume-content {
+        width: 100%;
+        max-width: none;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>RAMESH.</h2>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+
+<section id="home">
+
+    <p class="tag">WELCOME TO MY PORTFOLIO</p>
+
+    <h1>Hello, I'm <span>Ramesh</span></h1>
+
+    <h2>Certified Full Stack Developer</h2>
+
+    <p>
+        I am a Computer Science graduate passionate about
+        web development, creative thinking and building
+        useful digital experiences.
+    </p>
+
+    <div>
+        <a href="#projects" class="btn">Explore Projects</a>
+
+        <button class="btn outline" onclick="openResume()">
+            View Resume
+        </button>
+
+        <button class="btn" onclick="downloadResume()">
+            Download Resume
+        </button>
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <p class="tag">GET TO KNOW ME</p>
+
+    <h1>About Me</h1>
+
+    <p>
+        I am a B.Sc Computer Science graduate with an interest
+        in Full Stack Development. I enjoy learning new
+        technologies and developing user-friendly applications.
+        I am passionate about improving my technical knowledge,
+        solving problems and creating practical digital solutions.
+    </p>
+
+    <div class="container">
+
+        <div class="card">
+            <h3>Quick Learner</h3>
+            <p>Interested in learning new technologies.</p>
+        </div>
+
+        <div class="card">
+            <h3>Problem Solver</h3>
+            <p>Enjoy finding solutions to technical problems.</p>
+        </div>
+
+        <div class="card">
+            <h3>Team Player</h3>
+            <p>Believe in teamwork and collaboration.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+    <p class="tag">MY TECHNICAL KNOWLEDGE</p>
+
+    <h1>My Skills</h1>
+
+    <div class="container">
+
+        <div class="card">
+            <h3>Frontend</h3>
+            <p>HTML</p>
+            <p>CSS</p>
+            <p>JavaScript</p>
+            <p>Bootstrap</p>
+        </div>
+
+        <div class="card">
+            <h3>Backend</h3>
+            <p>Python</p>
+        </div>
+
+        <div class="card">
+            <h3>Database</h3>
+            <p>SQL</p>
+            <p>MySQL</p>
+        </div>
+
+        <div class="card">
+            <h3>Tools</h3>
+            <p>VS Code</p>
+            <p>GitHub</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+    <p class="tag">MY WORK</p>
+
+    <h1>Projects</h1>
+
+    <div class="container">
+
+        <div class="card">
+            <h3>01. Personal Portfolio</h3>
+            <p>
+                A personal website to showcase my profile,
+                technical skills and achievements.
+            </p>
+            <p>HTML | CSS | JavaScript</p>
+        </div>
+
+        <div class="card">
+            <h3>02. Student Management</h3>
+            <p>
+                A simple system to organize student
+                information and academic records.
+            </p>
+            <p>Python | SQL</p>
+        </div>
+
+        <div class="card">
+            <h3>03. Task Planner</h3>
+            <p>
+                A simple interface to organize daily
+                activities and tasks.
+            </p>
+            <p>HTML | CSS</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+
+    <p class="tag">ACADEMIC BACKGROUND</p>
+
+    <h1>Education</h1>
+
+    <div class="card">
+        <h3>B.Sc Computer Science</h3>
+        <p>Saraswathi College of Arts and Science</p>
+        <p>Graduation Year: 2026</p>
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <p class="tag">LET'S CONNECT</p>
+
+    <h1>Contact Me</h1>
+
+    <div class="card">
+        <p>Email: ramesh9176ramesh@gmail.com</p>
+        <p>Phone: 9176223999</p>
+        <p>Location: Tindivanam, Tamil Nadu</p>
+
+        <p>
+            GitHub:
+            <a href="https://github.com/yourusername"
+               target="_blank">
+                My GitHub
+            </a>
+        </p>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Ramesh. All Rights Reserved.</p>
+</footer>
+
+<!-- COMPLETE RESUME PREVIEW -->
+
+<div class="resume-modal" id="resumeModal">
+
+    <div class="resume-top">
+
+        <h3>RAMESH | MY RESUME</h3>
+
+        <div class="resume-actions">
+            <button class="print-resume" onclick="downloadResume()">
+                Download PDF
+            </button>
+
+            <button class="close-resume" onclick="closeResume()">
+                Close ✕
+            </button>
+        </div>
+
+    </div>
+
+    <div class="resume-content" id="resumeDocument">
+
+        <h1>RAMESH</h1>
+
+        <p class="resume-role">
+            CERTIFIED FULL STACK DEVELOPER | B.Sc. COMPUTER SCIENCE
+        </p>
+
+        <p class="resume-contact">
+            Tindivanam, Tamil Nadu |
+            Phone: 9176223999 |
+            Email: ramesh9176ramesh@gmail.com
+        </p>
+
+        <hr class="resume-line">
+
+        <h2>Professional Summary</h2>
+
+        <p>
+            Enthusiastic Computer Science graduate with a strong
+            interest in Full Stack Development. Familiar with web
+            technologies, programming concepts, and database
+            management. Passionate about building user-friendly
+            applications and continuously improving technical skills.
+            Possess good problem-solving abilities, logical thinking,
+            and communication skills.
+        </p>
+
+        <h2>Education</h2>
+
+        <p class="resume-subtitle">B.Sc. Computer Science</p>
+        <p>Saraswathi College of Arts and Science</p>
+        <p>Graduation Year: 2026</p>
+
+        <h2>Technical Skills</h2>
+
+        <ul>
+            <li><b>Frontend:</b> HTML, CSS, JavaScript, Bootstrap</li>
+            <li><b>Backend:</b> Python</li>
+            <li><b>Database:</b> SQL, MySQL</li>
+            <li><b>Tools:</b> Visual Studio Code</li>
+        </ul>
+
+        <h2>Project</h2>
+
+        <p class="resume-subtitle">Personal Portfolio Website</p>
+
+        <ul>
+            <li>
+                Developed a personal portfolio website using
+                HTML, CSS, and JavaScript.
+            </li>
+            <li>
+                Created sections to showcase professional information,
+                technical skills, projects, and resume.
+            </li>
+            <li>
+                Designed a responsive and user-friendly interface.
+            </li>
+        </ul>
+
+        <h2>Technical Learning</h2>
+
+        <ul>
+            <li>Fundamentals of HTML and CSS</li>
+            <li>JavaScript Programming Basics</li>
+            <li>Python Programming Fundamentals</li>
+            <li>SQL and Database Management</li>
+            <li>Bootstrap Framework</li>
+        </ul>
+
+        <h2>Soft Skills</h2>
+
+        <ul>
+            <li>Logical Thinking</li>
+            <li>Problem Solving</li>
+            <li>Team Collaboration</li>
+            <li>Quick Learning</li>
+            <li>Time Management</li>
+            <li>Communication Skills</li>
+        </ul>
+
+        <h2>Areas of Interest</h2>
+
+        <ul>
+            <li>Full Stack Web Development</li>
+            <li>Software Development</li>
+            <li>Database Management</li>
+        </ul>
+
+        <h2>Languages</h2>
+
+        <p>Tamil | English</p>
+
+    </div>
+
+</div>
+
+<script>
+
+function openResume() {
+    document.getElementById("resumeModal")
+        .classList.add("active");
+
+    document.body.style.overflow = "hidden";
+}
+
+function closeResume() {
+    document.getElementById("resumeModal")
+        .classList.remove("active");
+
+    document.body.style.overflow = "auto";
+}
+
+function downloadResume() {
+    window.print();
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeResume();
+    }
+});
+
+document.getElementById("resumeModal")
+.addEventListener("click", function(event) {
+    if (event.target === this) {
+        closeResume();
+    }
+});
+
+</script>
+
+</body>
+</html>
